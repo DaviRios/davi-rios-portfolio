@@ -16,13 +16,19 @@ export const metadata: Metadata = {
   },
 };
 
+const motionBootstrap = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");setTimeout(function(){document.documentElement.classList.add("motion-ready")},4000)}}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        {/* Marca o documento antes da pintura para que textos animados não pisquem. */}
+        <script dangerouslySetInnerHTML={{ __html: motionBootstrap }} />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -15,6 +15,9 @@ links públicos e prévias reais dos produtos.
 - TypeScript
 - Tailwind CSS 4
 - PostCSS
+- Three.js + React Three Fiber (medalhão 3D do hero)
+- GSAP + ScrollTrigger + SplitText (animações guiadas pelo scroll)
+- Lenis (rolagem suave)
 
 ## Desenvolvimento
 
@@ -47,6 +50,11 @@ app/
   layout.tsx    Metadados e layout principal
   page.tsx      Composição da one page
 components/
+  motion/
+    gsap.ts           Registro dos plugins GSAP e media queries compartilhadas
+    motion-layer.tsx  Lenis, cursor, progresso e animações declaradas por data-*
+    hero-visual.tsx   Carregamento sob demanda da cena 3D com fallback em CSS
+    hero-scene.tsx    Cena Three.js: moeda dourada, órbitas e partículas
   portfolio/
     content.ts      Dados de projetos, experiência e stack
     projects.tsx    Explorador interativo dos cases
@@ -78,6 +86,28 @@ fica em `app/globals.css`:
 A maior parte do layout usa utilities diretamente nos componentes. O arquivo
 global mantém somente tokens da marca, estilos-base e keyframes compartilhados.
 O efeito metálico do monograma fica isolado em um CSS Module.
+
+## Animações
+
+As seções continuam sendo Server Components e só declaram intenções com
+atributos `data-*`; `components/motion/motion-layer.tsx` lê esses atributos e
+cria as animações:
+
+| Atributo | Efeito |
+| --- | --- |
+| `data-split` | título revelado linha a linha (SplitText com máscara) |
+| `data-reveal` | entrada com fade (`left`, `right`, `scale` ou para cima) |
+| `data-stagger` | filhos entram em sequência (`flip` adiciona giro 3D) |
+| `data-parallax="0.3"` | parallax proporcional à altura da tela |
+| `data-count` | contador numérico ao entrar na tela |
+| `data-tilt` / `data-magnetic` | inclinação 3D e atração magnética no mouse |
+| `data-timeline` | linha da experiência que cresce com o scroll |
+| `data-flow` | camadas da stack acendem em sequência |
+
+Tudo roda dentro de `gsap.matchMedia`: com `prefers-reduced-motion: reduce` não
+há Lenis, cena 3D, cursor nem transformações, e a página aparece estática. A cena
+Three.js só é baixada depois da pintura inicial, usa menos partículas e DPR
+menor no celular e pausa o render quando o hero sai da tela.
 
 ## Projetos apresentados
 
