@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { skills } from "./content";
+import type { Dictionary } from "./i18n";
 
 const technologyLogos = [
   [
@@ -28,21 +29,23 @@ const technologyLogos = [
   ],
 ] as const;
 
-export function Skills() {
+export function Skills({ dict }: { dict: Dictionary }) {
+  const t = dict.skills;
+  const groups = skills.map((group, index) => ({ ...group, ...t.groups[index] }));
   return (
     <section className="relative overflow-hidden px-4 py-[clamp(7rem,11vw,11rem)] sm:px-6 md:px-[6vw]" id="habilidades">
       <div data-parallax="0.6" className="pointer-events-none absolute top-[18%] left-[-10rem] size-[28rem] rounded-full bg-gold/[0.055] blur-[110px]" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1500px]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.6fr_1.4fr] lg:items-end">
           <div>
-            <p className="m-0 text-xs font-bold tracking-[0.16em] text-gold uppercase">Painel de instrumentos</p>
-            <p data-reveal className="mt-5 max-w-72 text-sm leading-relaxed text-soft">Tecnologias são meios. O valor está na conexão entre as camadas.</p>
+            <p className="m-0 text-xs font-bold tracking-[0.16em] text-gold uppercase">{t.eyebrow}</p>
+            <p data-reveal className="mt-5 max-w-72 text-sm leading-relaxed text-soft">{t.aside}</p>
           </div>
-          <h2 data-split className="m-0 max-w-[15ch] font-serif text-[clamp(3rem,7vw,7rem)] leading-[0.9] font-normal tracking-[-0.055em]">Uma stack que trabalha como sistema.</h2>
+          <h2 data-split className="m-0 max-w-[15ch] font-serif text-[clamp(3rem,7vw,7rem)] leading-[0.9] font-normal tracking-[-0.055em]">{t.title}</h2>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-px bg-gold/20 p-px sm:grid-cols-4" aria-label="Fluxo full stack" data-flow>
-          {skills.map((group, index) => (
+        <div className="mt-14 grid grid-cols-2 gap-px bg-gold/20 p-px sm:grid-cols-4" aria-label={t.flow} data-flow>
+          {groups.map((group, index) => (
             <div data-flow-step className="group/step relative bg-ink px-4 py-5 text-center before:absolute before:top-1/2 before:-right-2 before:z-10 before:hidden before:text-gold before:content-['→'] sm:before:block sm:last:before:hidden" key={group.layer}>
               <span className="text-[0.62rem] font-bold tracking-[0.14em] uppercase opacity-70">0{index + 1}</span>
               <strong className="mt-1 block font-serif text-lg font-normal">{group.layer}</strong>
@@ -51,7 +54,7 @@ export function Skills() {
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2" data-stagger="flip">
-          {skills.map((group, index) => (
+          {groups.map((group, index) => (
             <article data-tilt="6" className="group relative overflow-hidden border border-gold/25 bg-white/[0.025] p-[clamp(1.4rem,4vw,3rem)] backdrop-blur-sm transition-[translate,border-color,background-color] duration-500 hover:-translate-y-1 hover:border-gold/55 hover:bg-white/[0.045]" key={group.layer}>
               <span className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 [background:radial-gradient(circle_at_var(--glare-x,50%)_var(--glare-y,50%),rgb(245_217_136/0.12),transparent_45%)] group-hover:opacity-100" aria-hidden="true" />
               <span className="absolute -top-14 -right-8 font-serif text-[10rem] leading-none text-gold/[0.035]" aria-hidden="true">0{index + 1}</span>

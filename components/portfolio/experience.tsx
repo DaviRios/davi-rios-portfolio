@@ -1,16 +1,19 @@
 import { experience } from "./content";
+import type { Dictionary } from "./i18n";
 
-export function Experience() {
+export function Experience({ dict }: { dict: Dictionary }) {
+  const t = dict.experience;
+  const roles = experience.map((role, index) => ({ ...role, ...t.roles[index] }));
   return (
     <section className="relative overflow-hidden bg-[#eee8dc] px-4 py-[clamp(7rem,11vw,11rem)] text-[#11100e] sm:px-6 md:px-[6vw]" id="experiencia">
       <span data-parallax="0.3" className="pointer-events-none absolute top-8 right-[-0.05em] select-none font-serif text-[clamp(7rem,18vw,18rem)] leading-none text-[#806020]/[0.055]" aria-hidden="true">05—26</span>
       <div className="relative mx-auto max-w-[1500px]">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.6fr_1.4fr] lg:items-end">
           <div>
-            <p className="m-0 text-xs font-bold tracking-[0.16em] text-[#806020] uppercase">Experiência em produção</p>
-            <p data-reveal className="mt-5 max-w-72 text-sm leading-relaxed text-[#5d594f]">Cinco anos atravessando hardware, serviços, produto e nuvem.</p>
+            <p className="m-0 text-xs font-bold tracking-[0.16em] text-[#806020] uppercase">{t.eyebrow}</p>
+            <p data-reveal className="mt-5 max-w-72 text-sm leading-relaxed text-[#5d594f]">{t.aside}</p>
           </div>
-          <h2 data-split className="m-0 max-w-[14ch] font-serif text-[clamp(3rem,7vw,7rem)] leading-[0.9] font-normal tracking-[-0.055em]">Onde engenharia encontrou contexto real.</h2>
+          <h2 data-split className="m-0 max-w-[14ch] font-serif text-[clamp(3rem,7vw,7rem)] leading-[0.9] font-normal tracking-[-0.055em]">{t.title}</h2>
         </div>
 
         <div className="mt-[clamp(4rem,8vw,7rem)] grid grid-cols-1 gap-12 lg:grid-cols-[0.55fr_1.45fr] lg:gap-[6vw]">
@@ -18,10 +21,10 @@ export function Experience() {
             <div data-reveal="left" className="relative overflow-hidden border border-[#806020]/25 bg-white/35 p-7 backdrop-blur-sm">
               <span className="absolute -top-16 -right-16 size-44 rounded-full bg-[#c49a3f]/15 blur-3xl" aria-hidden="true" />
               <strong data-count className="relative block font-serif text-[clamp(5rem,12vw,10rem)] leading-[0.78] font-normal tracking-[-0.075em] text-[#806020]">87%</strong>
-              <p className="relative mt-6 max-w-72 text-sm leading-relaxed text-[#514d45]">menos tempo em um fluxo interno: de aproximadamente 15 para 2 segundos.</p>
+              <p className="relative mt-6 max-w-72 text-sm leading-relaxed text-[#514d45]">{t.impact}</p>
               <div className="relative mt-8 flex items-center gap-3 border-t border-[#806020]/20 pt-5 text-[0.64rem] font-bold tracking-[0.13em] text-[#806020] uppercase">
                 <span className="size-2 animate-pulse rounded-full bg-[#806020] motion-reduce:animate-none" />
-                impacto mensurável
+                {t.impactLabel}
               </div>
             </div>
           </aside>
@@ -31,7 +34,7 @@ export function Experience() {
             <span className="absolute top-0 bottom-0 left-[1.95rem] w-px bg-[#806020]/20 sm:left-[2.45rem]" aria-hidden="true" />
             <span data-timeline-progress className="absolute top-0 bottom-0 left-[1.95rem] w-[2px] -translate-x-[0.5px] origin-top bg-gradient-to-b from-[#c49a3f] via-[#806020] to-[#806020] sm:left-[2.45rem] motion-reduce:hidden" aria-hidden="true" />
             <span data-timeline-tip className="absolute top-0 left-[1.95rem] z-20 hidden size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c49a3f] shadow-[0_0_0_6px_rgb(196_154_63/0.18),0_0_22px_4px_rgb(196_154_63/0.55)] sm:left-[2.45rem] motion-safe:block" aria-hidden="true" />
-            {experience.map((role, index) => (
+            {roles.map((role, index) => (
               <article data-timeline-item className="group relative mb-6 grid grid-cols-[4rem_1fr] gap-4 last:mb-0 sm:grid-cols-[5rem_1fr] sm:gap-6" key={`${role.company}-${role.period}`}>
                 <div data-timeline-node className="relative z-10 grid size-16 place-items-center rounded-full border border-[#806020]/35 bg-[#eee8dc] font-serif text-xl text-[#806020] sm:size-20">{role.mark}</div>
 
