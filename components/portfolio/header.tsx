@@ -21,12 +21,12 @@ export function Header() {
         </span>
       </a>
 
-      <nav className="flex items-center gap-4 text-xs text-[#d0c9bd] sm:gap-6 md:gap-[clamp(1.2rem,3vw,2.8rem)] md:text-sm" aria-label="Navegação principal">
+      <nav className="flex items-center gap-4 font-serif text-[0.95rem] tracking-[-0.01em] text-[#d0c9bd] sm:gap-6 md:gap-[clamp(1.2rem,3vw,2.8rem)] md:text-[1.05rem]" aria-label="Navegação principal">
         {navigation.map(([label, href]) => (
           <a
             key={href}
             href={href}
-            className={`${href === "#cases" || href === "#contato" ? "block" : "hidden md:block"} transition-colors duration-200 hover:text-gold-light focus-visible:text-gold-light focus-visible:outline-none`}
+            className={`${href === "#cases" || href === "#contato" ? "block" : "hidden md:block"} relative pb-0.5 transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:text-gold-light hover:after:scale-x-100 focus-visible:after:scale-x-100 focus-visible:text-gold-light focus-visible:outline-none`}
           >
             {label}
           </a>
