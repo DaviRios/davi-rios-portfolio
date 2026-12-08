@@ -8,7 +8,7 @@ const navigation = [
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-50 flex min-h-[68px] items-center justify-between border-b border-gold/25 bg-ink/[0.88] px-4 backdrop-blur-xl sm:px-6 md:min-h-[78px] md:px-[5vw]">
+    <header data-autohide className="sticky top-0 z-50 flex min-h-[68px] items-center justify-between border-b border-gold/25 bg-ink/[0.88] px-4 backdrop-blur-xl sm:px-6 md:min-h-[78px] md:px-[5vw]">
       <a className="group inline-flex items-center gap-3" href="#inicio" aria-label="Davi Rios — início">
         <span className="grid size-10 place-items-center rounded-full border border-gold font-serif text-[1.4rem] text-gold-light transition-transform duration-300 group-hover:rotate-[-8deg]">
           D
