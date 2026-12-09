@@ -113,6 +113,19 @@ export const en: Dictionary = {
       },
     },
   },
+  showcase: {
+    eyebrow: "Gallery",
+    title: "More projects online.",
+    label: "Project carousel",
+    previous: "Previous project",
+    next: "Next project",
+    opensNewTab: "(opens in a new tab)",
+    items: {
+      danielle: { title: "Dr. Danielle Godoy", category: "Institutional website", alt: "Home page of Dr. Danielle Godoy's website" },
+      "sois-garden": { title: "Soi's Garden", category: "Real estate landing page", alt: "Soi's Garden home page showing the building facade" },
+      orvian: { title: "Orvian", category: "Full stack CMS", alt: "Sign-in screen of the Orvian editorial dashboard" },
+    },
+  },
   experience: {
     eyebrow: "Experience in production",
     aside: "Five years across hardware, services, product and cloud.",

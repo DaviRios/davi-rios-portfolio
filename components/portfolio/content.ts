@@ -1,4 +1,4 @@
-import type { DiagramKind, ProjectId } from "./i18n/types";
+import type { DiagramKind, ProjectId, ShowcaseId } from "./i18n/types";
 
 export type ProjectVisual = DiagramKind | "orvian" | "danielle";
 
@@ -35,7 +35,7 @@ export const projects: readonly Project[] = [
     index: "03",
     stack: ["Astro", "React", "TypeScript", "Tailwind CSS", "Zod", "Vercel"],
     visual: "danielle",
-    image: "/projects/danielle-site.png",
+    image: "/projects/danielle-site.jpg",
     liveUrl: "https://doutora-onco-hemato.vercel.app/",
     repoUrl: "https://github.com/DaviRios/DrDanielleHematoOnco",
   },
@@ -57,6 +57,17 @@ export const projects: readonly Project[] = [
     stack: ["Terraform", "AWS", "EC2", "VPC", "IaC"],
     visual: "cloud",
   },
+];
+
+/**
+ * Carrossel de projetos: imagem e link de cada slide. Títulos e textos
+ * alternativos ficam em i18n/ (showcase.items). Para incluir um projeto,
+ * adicione o id em ShowcaseId, a imagem em public/projects/ e os textos nos três idiomas.
+ */
+export const showcase: readonly { id: ShowcaseId; image: string; url: string }[] = [
+  { id: "danielle", image: "/projects/danielle-site.jpg", url: "https://doutora-onco-hemato.vercel.app/" },
+  { id: "sois-garden", image: "/projects/sois-garden.jpg", url: "https://sois-garden.vercel.app/" },
+  { id: "orvian", image: "/projects/orvian-dashboard.png", url: "https://orvian-demo.onrender.com/" },
 ];
 
 /** Marcas e períodos da experiência; textos traduzidos em i18n/. */

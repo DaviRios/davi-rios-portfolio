@@ -1,4 +1,5 @@
 export type ProjectId = "orvian" | "kraft" | "danielle" | "notifications" | "corporate" | "terraform-vm";
+export type ShowcaseId = "danielle" | "sois-garden" | "orvian";
 export type DiagramKind = "data" | "events" | "modules" | "cloud";
 
 export type ProjectCopy = {
@@ -48,6 +49,15 @@ export type Dictionary = {
     confidential: string;
     nodes: Record<DiagramKind, readonly string[]>;
     items: Record<ProjectId, ProjectCopy>;
+  };
+  showcase: {
+    eyebrow: string;
+    title: string;
+    label: string;
+    previous: string;
+    next: string;
+    opensNewTab: string;
+    items: Record<ShowcaseId, { title: string; category: string; alt: string }>;
   };
   experience: {
     eyebrow: string;

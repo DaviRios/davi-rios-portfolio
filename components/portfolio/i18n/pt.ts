@@ -112,6 +112,19 @@ export const pt: Dictionary = {
       },
     },
   },
+  showcase: {
+    eyebrow: "Galeria",
+    title: "Mais projetos no ar.",
+    label: "Carrossel de projetos",
+    previous: "Projeto anterior",
+    next: "Próximo projeto",
+    opensNewTab: "(abre em nova aba)",
+    items: {
+      danielle: { title: "Dra. Danielle Godoy", category: "Site institucional", alt: "Página inicial do site da Dra. Danielle Godoy" },
+      "sois-garden": { title: "Soi's Garden", category: "Landing page imobiliária", alt: "Página inicial do Soi's Garden, com a fachada do prédio" },
+      orvian: { title: "Orvian", category: "Full stack CMS", alt: "Tela de acesso do painel editorial Orvian" },
+    },
+  },
   experience: {
     eyebrow: "Experiência em produção",
     aside: "Cinco anos atravessando hardware, serviços, produto e nuvem.",

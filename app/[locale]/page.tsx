@@ -7,6 +7,7 @@ import { Hero } from "@/components/portfolio/hero";
 import { getDictionary, isLocale } from "@/components/portfolio/i18n";
 import { Profile } from "@/components/portfolio/profile";
 import { Projects } from "@/components/portfolio/projects";
+import { Showcase } from "@/components/portfolio/showcase";
 import { Skills } from "@/components/portfolio/skills";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
@@ -20,6 +21,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <Header dict={dict} locale={locale} />
       <Hero dict={dict} />
       <Projects copy={dict.projects} />
+      <Showcase copy={dict.showcase} />
       <Experience dict={dict} />
       <Skills dict={dict} />
       <Profile dict={dict} />
