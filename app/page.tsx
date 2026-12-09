@@ -5,6 +5,7 @@ import { Header } from "@/components/portfolio/header";
 import { Hero } from "@/components/portfolio/hero";
 import { Profile } from "@/components/portfolio/profile";
 import { Projects } from "@/components/portfolio/projects";
+import { Showcase } from "@/components/portfolio/showcase";
 import { Skills } from "@/components/portfolio/skills";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
       <Header />
       <Hero />
       <Projects />
+      <Showcase />
       <Experience />
       <Skills />
       <Profile />

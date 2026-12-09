@@ -67,7 +67,7 @@ export const projects: readonly Project[] = [
     proof: "Astro SSG · React island · imagens responsivas · Vitest/Biome · CI/CD",
     stack: ["Astro", "React", "TypeScript", "Tailwind CSS", "Zod", "Vercel"],
     visual: "danielle",
-    image: "/projects/danielle-site.png",
+    image: "/projects/danielle-site.jpg",
     imageAlt: "Página inicial do site da Dra. Danielle Godoy",
     liveUrl: "https://doutora-onco-hemato.vercel.app/",
     repoUrl: "https://github.com/DaviRios/DrDanielleHematoOnco",
@@ -192,3 +192,51 @@ export const skills = [
     items: ["AWS", "ECS", "Docker", "Terraform", "Jenkins", "CI/CD"],
   },
 ] as const;
+
+export type ShowcaseItem = {
+  id: string;
+  title: string;
+  category: string;
+  image: string;
+  imageAlt: string;
+  url: string;
+};
+
+/**
+ * Carrossel de projetos: cada imagem abre o link do projeto em nova aba.
+ * Para incluir um projeto, coloque a imagem (16:9) em public/projects/ e adicione um item aqui.
+ */
+export const showcase: readonly ShowcaseItem[] = [
+  {
+    id: "danielle",
+    title: "Dra. Danielle Godoy",
+    category: "Site institucional",
+    image: "/projects/danielle-site.jpg",
+    imageAlt: "Página inicial do site da Dra. Danielle Godoy",
+    url: "https://doutora-onco-hemato.vercel.app/",
+  },
+  {
+    id: "wr-motos",
+    title: "WR Motos",
+    category: "Loja de motos",
+    image: "/projects/wr-motos.jpg",
+    imageAlt: "Página inicial da WR Motos, com uma moto em destaque",
+    url: "https://wrmotos.vercel.app/",
+  },
+  {
+    id: "sois-garden",
+    title: "Soi's Garden",
+    category: "Construtora fictícia · Landing page",
+    image: "/projects/sois-garden.jpg",
+    imageAlt: "Página inicial do Soi's Garden, prédio de uma construtora fictícia",
+    url: "https://sois-garden.vercel.app/",
+  },
+  {
+    id: "orvian",
+    title: "Orvian",
+    category: "Full stack CMS",
+    image: "/projects/orvian-dashboard.png",
+    imageAlt: "Tela de acesso do painel editorial Orvian",
+    url: "https://orvian-demo.onrender.com/",
+  },
+];
